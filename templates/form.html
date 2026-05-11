@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Egg Availability Form</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      padding: 40px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 10px;
+      font-size: 2.5em;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #7f8c8d;
+      margin-bottom: 30px;
+      font-size: 0.95em;
+    }
+
+    form {
+      margin-bottom: 40px;
+    }
+
+    fieldset {
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 25px;
+      margin-bottom: 25px;
+      background: #f9fafb;
+    }
+
+    fieldset:nth-child(1) {
+      border-left: 5px solid #3498db;
+      background: rgba(52, 152, 219, 0.04);
+    }
+
+    fieldset:nth-child(2) {
+      border-left: 5px solid #2ecc71;
+      background: rgba(46, 204, 113, 0.04);
+    }
+
+    fieldset:nth-child(3) {
+      border-left: 5px solid #f39c12;
+      background: rgba(243, 156, 18, 0.04);
+    }
+
+    legend {
+      font-size: 1.3em;
+      font-weight: 600;
+      color: #2c3e50;
+      padding: 0 10px;
+    }
+
+    .form-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 15px;
+    }
+
+    .form-group.full {
+      grid-template-columns: 1fr;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      font-weight: 500;
+      color: #2c3e50;
+      gap: 8px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      padding: 12px;
+      border: 1px solid #bdc3c7;
+      border-radius: 6px;
+      font-size: 0.95em;
+      font-family: inherit;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="tel"]:focus,
+    input[type="number"]:focus,
+    input[type="date"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 14px 40px;
+      border: none;
+      border-radius: 6px;
+      font-size: 1.05em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      width: 100%;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    #message {
+      text-align: center;
+      margin: 20px 0;
+      padding: 15px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    #message p {
+      margin: 0;
+      font-size: 1.05em;
+    }
+
+    .entries-section h2 {
+      text-align: center;
+      color: #2c3e50;
+      margin: 40px 0 25px 0;
+      font-size: 1.8em;
+    }
+
+    #entriesTable {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    #entriesTable thead {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    #entriesTable th {
+      padding: 15px;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    #entriesTable td {
+      padding: 12px 15px;
+      border-bottom: 1px solid #ecf0f1;
+    }
+
+    #entriesTable tbody tr:hover {
+      background: #f5f7fa;
+    }
+
+    #entriesTable tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 1.8em;
+      }
+
+      .form-group {
+        grid-template-columns: 1fr;
+      }
+
+      #entriesTable {
+        font-size: 0.9em;
+      }
+
+      #entriesTable th,
+      #entriesTable td {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>🥚 Available Eggs Entry Form</h1>
+    <p class="subtitle">Submit your farm's egg availability information</p>
+
+    <form id="eggForm">
+      <fieldset>
+        <legend>🌾 Farm Information</legend>
+        <div class="form-group">
+          <label>Farm Name: <input type="text" name="farm_name" required></label>
+          <label>Contact Person: <input type="text" name="contact" required></label>
+        </div>
+        <div class="form-group">
+          <label>Phone: <input type="tel" name="phone"></label>
+          <label>Email: <input type="email" name="email"></label>
+        </div>
+        <div class="form-group full">
+          <label>Location (ZIP/City): <input type="text" name="location" required></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>🥣 Egg Details</legend>
+        <div class="form-group">
+          <label>Type:
+            <select name="egg_type" required>
+              <option value="">Select...</option>
+              <option value="Conventional">Conventional</option>
+              <option value="CageFree">Cage Free</option>
+              <option value="FreeRange">Free Range</option>
+              <option value="Organic">Organic</option>
+            </select>
+          </label>
+          <label>Size:
+            <select name="size" required>
+              <option value="">Select...</option>
+              <option value="Medium">Medium</option>
+              <option value="Large">Large</option>
+              <option value="XLarge">X-Large</option>
+              <option value="Jumbo">Jumbo</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-group">
+          <label>Grade:
+            <select name="grade" required>
+              <option value="">Select...</option>
+              <option value="AA">AA</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+            </select>
+          </label>
+          <label>Pack:
+            <select name="pack" required>
+              <option value="">Select...</option>
+              <option value="12ct_carton">12ct Carton</option>
+              <option value="18ct_carton">18ct Carton</option>
+              <option value="24ct_tray">24ct Tray</option>
+              <option value="30dozen_case">30 Dozen Case</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-group">
+          <label>Quantity Value: <input type="number" name="quantity_value" step="0.01" required></label>
+          <label>Quantity Unit: <input type="text" name="quantity_unit" required
+              placeholder="e.g. cases, trays"></label>
+        </div>
+        <div class="form-group">
+          <label>Price per Dozen: <input type="number" name="price_per_dozen" step="0.01" required></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>📅 Availability & Notes</legend>
+        <div class="form-group">
+          <label>Available Start: <input type="date" name="available_start"></label>
+          <label>Available End: <input type="date" name="available_end"></label>
+        </div>
+        <div class="form-group full">
+          <label>Notes: <textarea name="notes" placeholder="Any additional information..."></textarea></label>
+        </div>
+      </fieldset>
+
+      <button type="submit">✓ Submit Entry</button>
+    </form>
+
+    <div id="message"></div>
+
+    <div class="entries-section">
+      <h2>📊 Submitted Entries</h2>
+      <table id="entriesTable">
+        <thead>
+          <tr>
+            <th>Farm Name</th>
+            <th>Contact</th>
+            <th>Location</th>
+            <th>Type</th>
+            <th>Size</th>
+            <th>Grade</th>
+            <th>Pack</th>
+            <th>Quantity</th>
+            <th>Price/Dozen</th>
+            <th>Available Start</th>
+            <th>Available End</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody id="entriesBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    async function loadEntries() {
+      const response = await fetch('/entries');
+      const entries = await response.json();
+      const tbody = document.getElementById('entriesBody');
+      tbody.innerHTML = '';
+      entries.forEach(entry => {
+        const row = `<tr>
+          <td>${entry.farm_name}</td>
+          <td>${entry.contact}</td>
+          <td>${entry.location}</td>
+          <td>${entry.egg_type}</td>
+          <td>${entry.size}</td>
+          <td>${entry.grade}</td>
+          <td>${entry.pack}</td>
+          <td>${entry.quantity_value} ${entry.quantity_unit}</td>
+          <td>${entry.price_per_dozen ?? ''}</td>
+          <td>${entry.available_start ?? ''}</td>
+          <td>${entry.available_end ?? ''}</td>
+          <td>${entry.notes ?? ''}</td>
+        </tr>`;
+        tbody.insertAdjacentHTML('beforeend', row);
+      });
+    }
+
+    loadEntries();
+
+    document.getElementById('eggForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const formData = new FormData(e.target);
+      const data = Object.fromEntries(formData);
+
+      try {
+        const response = await fetch('/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+        // Check if syntax is correct on <p> tags
+        if (response.ok) {
+          document.getElementById('message').innerHTML =
+            `<p style="color: green;">Success! Entry ID: ${result.id}</p>`;
+          e.target.reset();
+          loadEntries();
+        } else {
+          document.getElementById('message').innerHTML =
+            `<p style ="color: red;">Error: ${result.error}</p>`;
+        }
+      } catch (error) {
+        document.getElementById('message').innerHTML =
+          `<p style="color: red;">Error: ${error.message}</p>`;
+      }
+    }); 
+  </script>
+</body>
+
+</html>
