@@ -41,6 +41,7 @@ def init_db():
 
 # Initialize DB on startup
 init_db()
+print(f"Database file location: {os.path.abspath(DB_PATH)}")
 
 @app.after_request
 def log_request(response):
