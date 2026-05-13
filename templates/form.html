@@ -95,6 +95,19 @@
       gap: 8px;
     }
 
+    .req {
+      color: #c0392b;
+      font-weight: 700;
+      margin-left: 2px;
+    }
+
+    .field-hint {
+      font-size: 0.85em;
+      font-weight: 400;
+      color: #7f8c8d;
+      margin-top: -4px;
+    }
+
     input[type="text"],
     input[type="email"],
     input[type="tel"],
@@ -202,6 +215,18 @@
       border-bottom: none;
     }
 
+    .eggs-calculator {
+      padding: 14px 16px;
+      background: #eef2ff;
+      border: 1px solid #c5cae9;
+      border-radius: 8px;
+      font-size: 1em;
+      color: #2c3e50;
+      min-height: 3.2em;
+      display: flex;
+      align-items: center;
+    }
+
     @media (max-width: 768px) {
       .container {
         padding: 20px;
@@ -229,29 +254,42 @@
 
 <body>
   <div class="container">
-    <h1>🥚 Available Eggs Entry Form</h1>
+    <h1>Available Eggs Entry Form</h1>
     <p class="subtitle">Submit your farm's egg availability information</p>
 
     <form id="eggForm">
       <fieldset>
-        <legend>🌾 Farm Information</legend>
+        <legend>Farm Information</legend>
         <div class="form-group">
-          <label>Farm Name: <input type="text" name="farm_name" required></label>
-          <label>Contact Person: <input type="text" name="contact" required></label>
+          <label>Farm Name<span class="req" aria-hidden="true">*</span>
+            <input type="text" name="farm_name" required autocomplete="organization">
+          </label>
+          <label>Contact Person<span class="req" aria-hidden="true">*</span>
+            <input type="text" name="contact" required autocomplete="name">
+          </label>
         </div>
         <div class="form-group">
-          <label>Phone: <input type="tel" name="phone"></label>
-          <label>Email: <input type="email" name="email"></label>
+          <label>Phone
+            <input type="tel" name="phone" placeholder="555-123-4567" inputmode="numeric"
+              pattern="\d{3}-\d{3}-\d{4}" title="Use format XXX-XXX-XXXX">
+          </label>
+          <label>Email
+            <input type="email" name="email" autocomplete="email">
+          </label>
         </div>
         <div class="form-group full">
-          <label>Location (ZIP/City): <input type="text" name="location" required></label>
+          <label>Location (City, State, ZIP)<span class="req" aria-hidden="true">*</span>
+            <input type="text" name="location" required placeholder="e.g. Springfield, IL 62704"
+              aria-describedby="locationHint">
+            <span id="locationHint" class="field-hint">Use City, State, and ZIP code so buyers can find you.</span>
+          </label>
         </div>
       </fieldset>
 
       <fieldset>
-        <legend>🥣 Egg Details</legend>
+        <legend>Egg Details</legend>
         <div class="form-group">
-          <label>Type:
+          <label>Type<span class="req" aria-hidden="true">*</span>
             <select name="egg_type" required>
               <option value="">Select...</option>
               <option value="Conventional">Conventional</option>
@@ -260,7 +298,7 @@
               <option value="Organic">Organic</option>
             </select>
           </label>
-          <label>Size:
+          <label>Size<span class="req" aria-hidden="true">*</span>
             <select name="size" required>
               <option value="">Select...</option>
               <option value="Medium">Medium</option>
@@ -271,7 +309,7 @@
           </label>
         </div>
         <div class="form-group">
-          <label>Grade:
+          <label>Grade<span class="req" aria-hidden="true">*</span>
             <select name="grade" required>
               <option value="">Select...</option>
               <option value="AA">AA</option>
@@ -279,44 +317,59 @@
               <option value="B">B</option>
             </select>
           </label>
-          <label>Pack:
-            <select name="pack" required>
+          <label>Pack<span class="req" aria-hidden="true">*</span>
+            <select name="pack" id="packSelect" required>
               <option value="">Select...</option>
               <option value="12ct_carton">12ct Carton</option>
               <option value="18ct_carton">18ct Carton</option>
               <option value="24ct_tray">24ct Tray</option>
-              <option value="30dozen_case">30 Dozen Case</option>
+              <option value="30ct_tray">30ct Tray</option>
             </select>
           </label>
         </div>
         <div class="form-group">
-          <label>Quantity Value: <input type="number" name="quantity_value" step="0.01" required></label>
-          <label>Quantity Unit: <input type="text" name="quantity_unit" required
-              placeholder="e.g. cases, trays"></label>
+          <label>Quantity (number of packs)<span class="req" aria-hidden="true">*</span>
+            <input type="number" name="quantity_value" id="quantityValue" step="0.01" min="0" required>
+          </label>
+          <div>
+            <span class="field-hint" style="display:block;margin-bottom:8px;">Total Eggs Calculator</span>
+            <div class="eggs-calculator" id="eggsCalculator" aria-live="polite">
+              Select a pack and enter a quantity to see total eggs.
+            </div>
+            <input type="hidden" name="quantity_unit" id="quantityUnit" value="pack_count">
+          </div>
         </div>
         <div class="form-group">
-          <label>Price per Dozen: <input type="number" name="price_per_dozen" step="0.01" required></label>
+          <label>Price per Dozen
+            <input type="number" name="price_per_dozen" step="0.01" min="0">
+          </label>
         </div>
       </fieldset>
 
       <fieldset>
-        <legend>📅 Availability & Notes</legend>
+        <legend>Availability and Notes</legend>
         <div class="form-group">
-          <label>Available Start: <input type="date" name="available_start"></label>
-          <label>Available End: <input type="date" name="available_end"></label>
+          <label>Available Start
+            <input type="date" name="available_start">
+          </label>
+          <label>Available End
+            <input type="date" name="available_end">
+          </label>
         </div>
         <div class="form-group full">
-          <label>Notes: <textarea name="notes" placeholder="Any additional information..."></textarea></label>
+          <label>Notes
+            <textarea name="notes" placeholder="Any additional information..."></textarea>
+          </label>
         </div>
       </fieldset>
 
-      <button type="submit">✓ Submit Entry</button>
+      <button type="submit">Submit Entry</button>
     </form>
 
     <div id="message"></div>
 
     <div class="entries-section">
-      <h2>📊 Submitted Entries</h2>
+      <h2>Submitted Entries</h2>
       <table id="entriesTable">
         <thead>
           <tr>
@@ -340,27 +393,88 @@
   </div>
 
   <script>
+    const EGGS_PER_PACK = {
+      '12ct_carton': 12,
+      '18ct_carton': 18,
+      '24ct_tray': 24,
+      '30ct_tray': 30,
+      '30dozen_case': 30
+    };
+
+    const PACK_LABEL = {
+      '12ct_carton': '12ct Carton',
+      '18ct_carton': '18ct Carton',
+      '24ct_tray': '24ct Tray',
+      '30ct_tray': '30ct Tray',
+      '30dozen_case': '30 Dozen Case (legacy)'
+    };
+
+    function escapeHtml(s) {
+      if (s == null || s === '') return '';
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function packLabel(code) {
+      return PACK_LABEL[code] || escapeHtml(code);
+    }
+
+    function updateEggsCalculator() {
+      const pack = document.getElementById('packSelect').value;
+      const qtyRaw = document.getElementById('quantityValue').value;
+      const el = document.getElementById('eggsCalculator');
+      if (!pack || qtyRaw === '') {
+        el.textContent = 'Select a pack and enter a quantity to see total eggs.';
+        return;
+      }
+      const qty = parseFloat(qtyRaw);
+      if (Number.isNaN(qty)) {
+        el.textContent = 'Enter a valid quantity to see total eggs.';
+        return;
+      }
+      const per = EGGS_PER_PACK[pack];
+      if (per == null) {
+        el.textContent = 'Unknown pack type; cannot estimate eggs.';
+        return;
+      }
+      const label = PACK_LABEL[pack] || pack;
+      const total = Math.round(qty * per);
+      el.textContent = label + ' × ' + qty + ' = ' + total + ' eggs total';
+    }
+
+    document.getElementById('packSelect').addEventListener('change', updateEggsCalculator);
+    document.getElementById('quantityValue').addEventListener('input', updateEggsCalculator);
+
     async function loadEntries() {
       const response = await fetch('/entries');
       const entries = await response.json();
       const tbody = document.getElementById('entriesBody');
-      tbody.innerHTML = '';
+      tbody.textContent = '';
       entries.forEach(entry => {
-        const row = `<tr>
-          <td>${entry.farm_name}</td>
-          <td>${entry.contact}</td>
-          <td>${entry.location}</td>
-          <td>${entry.egg_type}</td>
-          <td>${entry.size}</td>
-          <td>${entry.grade}</td>
-          <td>${entry.pack}</td>
-          <td>${entry.quantity_value} ${entry.quantity_unit}</td>
-          <td>${entry.price_per_dozen ?? ''}</td>
-          <td>${entry.available_start ?? ''}</td>
-          <td>${entry.available_end ?? ''}</td>
-          <td>${entry.notes ?? ''}</td>
-        </tr>`;
-        tbody.insertAdjacentHTML('beforeend', row);
+        const tr = document.createElement('tr');
+        const rowVals = [
+          entry.farm_name,
+          entry.contact,
+          entry.location,
+          entry.egg_type,
+          entry.size,
+          entry.grade,
+          packLabel(entry.pack),
+          String(entry.quantity_value) + ' ' + (entry.quantity_unit || ''),
+          entry.price_per_dozen ?? '',
+          entry.available_start ?? '',
+          entry.available_end ?? '',
+          entry.notes ?? ''
+        ];
+        rowVals.forEach((val) => {
+          const td = document.createElement('td');
+          td.textContent = val != null ? String(val) : '';
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
       });
     }
 
@@ -369,8 +483,19 @@
     document.getElementById('eggForm').addEventListener('submit', async (e) => {
       e.preventDefault();
 
+      const phoneRe = /^\d{3}-\d{3}-\d{4}$/;
       const formData = new FormData(e.target);
+      const phone = (formData.get('phone') || '').trim();
+      if (phone && !phoneRe.test(phone)) {
+        document.getElementById('message').innerHTML =
+          '<p style="color: red;">phone number must be in format XXX-XXX-XXXX</p>';
+        return;
+      }
+
       const data = Object.fromEntries(formData);
+      if (data.price_per_dozen === '') {
+        delete data.price_per_dozen;
+      }
 
       try {
         const response = await fetch('/submit', {
@@ -380,21 +505,22 @@
         });
 
         const result = await response.json();
-        // Check if syntax is correct on <p> tags
         if (response.ok) {
           document.getElementById('message').innerHTML =
-            `<p style="color: green;">Success! Entry ID: ${result.id}</p>`;
+            '<p style="color: green;">Success! Entry ID: ' + escapeHtml(result.id) + '</p>';
           e.target.reset();
+          document.getElementById('quantityUnit').value = 'pack_count';
+          updateEggsCalculator();
           loadEntries();
         } else {
           document.getElementById('message').innerHTML =
-            `<p style ="color: red;">Error: ${result.error}</p>`;
+            '<p style="color: red;">Error: ' + escapeHtml(result.error || 'Unknown error') + '</p>';
         }
       } catch (error) {
         document.getElementById('message').innerHTML =
-          `<p style="color: red;">Error: ${error.message}</p>`;
+          '<p style="color: red;">Error: ' + escapeHtml(error.message) + '</p>';
       }
-    }); 
+    });
   </script>
 </body>
 
